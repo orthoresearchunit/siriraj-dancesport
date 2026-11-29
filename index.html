@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>โปรแกรมคะแนนลีลาศกีฬาสีศิริราช V33</title>
+  <title>โปรแกรมคะแนนลีลาศกีฬาสีศิริราช V36</title>
   <style>
     :root{
       --bg:#f3f5fa;--card:#fff;--ink:#1c2940;--muted:#66738b;--line:#dce3ef;
@@ -237,6 +237,103 @@
       .mc-table{font-size:17px}
     }
     @media print{@page{size:A4 landscape;margin:9mm}main{display:none!important}#printArea{display:block!important}.report{font-size:9px}}
+
+    /* ===== V34: ธีมจอพิธีกร อ่านง่าย ===== */
+    body.mc-mode{background:radial-gradient(1200px 600px at 85% -10%,#dbe8ff 0,transparent 60%),linear-gradient(180deg,#eef4ff,#f6f8fc)}
+    .mc-bar{background:linear-gradient(90deg,#0f2167,#1e3a8a);border-bottom:0;box-shadow:0 2px 12px rgba(15,33,103,.25)}
+    .mc-bar b{letter-spacing:.2px}
+    .mc-select{background:rgba(255,255,255,.14);color:#fff;border:1.5px solid rgba(255,255,255,.45)}
+    .mc-select option{color:#1c2940;background:#fff}
+    .mc-main.is-dance,.mc-main.is-medals{display:flex!important;flex-direction:column;justify-content:center;align-items:stretch;gap:clamp(8px,1.6vh,18px)}
+    .mc-main .mc-head,.mc-main .mc-body{width:100%;align-self:stretch}
+    .mc-main.many .mc-head{padding:clamp(8px,1.4vh,20px) clamp(16px,2vw,30px)}
+    .mc-main.many .mc-head .mc-title,.mc-main.is-dance.many .mc-head .mc-title{font-size:clamp(22px,min(3vw,5vh),48px)}
+    .mc-main.is-dance.many .mc-head .mc-title.long{font-size:clamp(20px,min(2.6vw,4.4vh),42px)}
+    .mc-main.is-dance.many .mc-head .mc-title.xlong{font-size:clamp(18px,min(2.2vw,3.8vh),36px)}
+    .mc-main.many .mc-call-head small{display:inline;margin-left:10px}
+    .mc-main.many .mc-call-head .ic{font-size:1.2em}
+    .mc-main.many .mc-head::after{display:none}
+    @media(min-width:601px){
+      .mc-head{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(14px,2vw,28px);align-items:center}
+      .mc-head .mc-count{grid-column:1;grid-row:1}.mc-head .mc-title{grid-column:1;grid-row:2}
+      .mc-head .mc-switch{grid-column:2;grid-row:1/3;margin-top:0;flex-wrap:nowrap;gap:8px;position:relative;z-index:1}
+      .mc-main.many{padding-top:clamp(8px,1.4vh,20px);padding-bottom:clamp(6px,1vh,14px)}
+    }
+    .mc-main.many .mc-num{font-size:clamp(20px,min(2.3vw,3.6vh),38px)}
+    .mc-head .mc-title{text-wrap:wrap}
+    .mc-main.is-dance:not(.many) .mc-item{padding-block:clamp(8px,1.3vh,20px)}
+    .mc-main.is-dance:not(.many) .mc-medal-big{font-size:clamp(30px,min(4vw,6.4vh),64px)}
+    .mc-main.is-dance:not(.many) .mc-num{font-size:clamp(24px,min(3.4vw,5.6vh),56px)}
+    @media(min-width:601px) and (orientation:portrait){
+      .mc-head{grid-template-columns:minmax(0,1fr)}
+      .mc-head .mc-switch{grid-column:1;grid-row:3;margin-top:10px}
+    }
+    .mc-main.many .mc-call-head{padding:clamp(4px,.8vh,10px) clamp(12px,1.4vw,18px);font-size:clamp(15px,min(1.6vw,2.6vh),22px)}
+    .mc-head{background:linear-gradient(135deg,#1e3a8a 0%,#2563eb 70%,#3b82f6 100%);color:#fff;border-radius:clamp(16px,1.6vw,24px);padding:clamp(14px,2.2vh,28px) clamp(18px,2.4vw,34px);box-shadow:0 10px 30px rgba(30,58,138,.25);position:relative;overflow:hidden}
+    .mc-head::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.08)}
+    .mc-head .mc-title,.mc-main .mc-head .mc-title{color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.15)}
+    .mc-chip{display:inline-block;background:rgba(255,255,255,.18);color:#fff;border-radius:999px;padding:2px 14px;font-weight:700}
+    .mc-head .mc-count{color:#dbe7ff;margin-bottom:4px}
+    .mc-switch button{border-color:rgba(255,255,255,.75);background:transparent;color:#fff}
+    .mc-switch button.on{background:#fff;color:#1e3a8a;border-color:#fff}
+    .mc-call-head{display:flex;align-items:center;gap:14px;background:#ecfdf5;color:#065f46;border:2px solid #a7f3d0;border-radius:16px;font-weight:800}
+    .mc-call-head .ic{font-size:1.5em;line-height:1}.mc-call-head small{display:block;font-size:.66em;font-weight:600;opacity:.85}
+    .mc-call-head.tie{background:#fef2f2;color:#991b1b;border-color:#fecaca}
+    .mc-call-head.final{background:#eff6ff;color:#1e3a8a;border-color:#bfdbfe}
+    .mc-item{border-left:0;border-radius:18px;box-shadow:0 3px 14px rgba(30,58,138,.08);border:1px solid #e3eaf6}
+    .mc-item.call,.mc-list.many .mc-item.call{grid-template-columns:auto minmax(0,1fr)}
+    .mc-num,.mc-list.many .mc-num{background:var(--c);color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.35);min-width:2.3em;box-shadow:inset 0 -4px 0 rgba(0,0,0,.12)}
+    .mc-tag{border-radius:8px}
+    .mc-item.mc-r1{background:linear-gradient(90deg,#fff6d8,#fff 55%);border-color:#f3d77a}
+    .mc-item.mc-r2{background:linear-gradient(90deg,#eef1f6,#fff 55%);border-color:#cfd6e2}
+    .mc-item.mc-r3{background:linear-gradient(90deg,#fbeadd,#fff 55%);border-color:#e9b995}
+    .mc-wait{border:2px dashed #c7d4ea;background:#fff}
+    .mc-table{border-radius:18px;box-shadow:0 6px 22px rgba(30,58,138,.1)}
+    .mc-table th{background:#1e3a8a;color:#fff}
+    .mc-table tr.top1 td{background:#fff6d8}.mc-table tr.top2 td{background:#f1f4f9}.mc-table tr.top3 td{background:#fbeadd}
+    .mc-table tbody tr+tr td{border-top:1px solid #edf1f7}
+    .mc-btn{border-radius:14px}.mc-btn.next{background:linear-gradient(90deg,#1e3a8a,#2563eb);border-color:#1e3a8a}
+    .mc-dot.done{background:#d4a72c}
+    @media(max-width:600px){
+      .mc-item.call{grid-template-columns:auto minmax(0,1fr)}
+      .mc-head{padding:14px 16px}.mc-call-head{gap:10px}
+    }
+
+    /* ===== V35: ลดขนาดทั้งจอให้พอดีตา ===== */
+    .mc-main,.mc-nav{max-width:none;width:100%;padding-left:clamp(12px,2.4vw,40px)!important;padding-right:clamp(12px,2.4vw,40px)!important}
+    /* ขยายเต็มจอ: รายชื่อยืดให้เต็มความสูงที่เหลือ */
+    .mc-main.is-dance{justify-content:flex-start!important}
+    .mc-main.is-dance .mc-body{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
+    .mc-main.is-dance .mc-list{flex:1 1 auto}
+    .mc-main.is-dance .mc-item{flex:1 1 0;max-height:20vh;min-height:0}
+    @media(min-width:601px){
+      #mcView .mc-main.is-dance .mc-num{font-size:clamp(22px,min(2.6vw,4.6vh),44px)!important;min-width:2.4em}
+      #mcView .mc-main.is-dance .mc-medal-big{font-size:clamp(26px,min(3vw,5.2vh),50px)!important}
+      #mcView .mc-main.is-dance .mc-who{font-size:clamp(16px,min(1.8vw,3.1vh),28px)!important}
+    }
+    .mc-main{gap:clamp(8px,1.4vh,14px)!important}
+    .mc-head{padding:clamp(10px,1.6vh,18px) clamp(16px,1.8vw,24px)!important;border-radius:16px}
+    .mc-head::after{display:none}
+    .mc-head .mc-title,.mc-main.is-dance .mc-head .mc-title,.mc-main.is-dance.many .mc-head .mc-title{font-size:clamp(20px,min(2.4vw,4.2vh),36px)!important;line-height:1.2}
+    .mc-head .mc-title.long,.mc-head .mc-title.xlong{font-size:clamp(18px,min(2vw,3.6vh),30px)!important}
+    .mc-head .mc-count,.mc-chip{font-size:clamp(12px,min(1.1vw,1.9vh),15px)!important}
+    .mc-switch button,.mc-main.many .mc-switch button{font-size:clamp(13px,min(1.2vw,2vh),16px)!important;padding:5px 14px!important;border-width:1.5px}
+    .mc-call-head{font-size:clamp(14px,min(1.3vw,2.2vh),18px)!important;padding:6px 14px!important;border-radius:12px}
+    .mc-call-head small{display:inline!important;margin-left:8px}.mc-call-head .ic{font-size:1.2em!important}
+    .mc-list,.mc-main.many .mc-list{gap:clamp(6px,1vh,10px)!important}
+    .mc-item,.mc-list.many .mc-item,.mc-main.is-dance:not(.many) .mc-item{padding:clamp(6px,1vh,12px) clamp(12px,1.4vw,18px)!important;gap:clamp(10px,1.2vw,16px)!important;border-radius:14px}
+    .mc-medal-big,.mc-list.many .mc-medal-big,.mc-main.is-dance:not(.many) .mc-medal-big{font-size:clamp(24px,min(2.6vw,4.4vh),40px)!important}
+    .mc-num,.mc-list.many .mc-num,.mc-main.many .mc-num,.mc-main.is-dance:not(.many) .mc-num{font-size:clamp(20px,min(2.2vw,3.8vh),34px)!important;border-radius:10px;padding:2px 8px!important}
+    .mc-who,.mc-list.many .mc-who{font-size:clamp(15px,min(1.5vw,2.6vh),22px)!important}
+    .mc-who small{font-size:.68em!important}
+    .mc-wait{font-size:clamp(20px,min(2.2vw,3.6vh),30px)!important;padding:clamp(18px,4vh,36px) 16px!important}
+    .mc-table{font-size:clamp(15px,min(1.5vw,2.6vh),22px)!important}.mc-table th,.mc-table td{padding:clamp(6px,1vh,10px) clamp(10px,1.2vw,16px)!important}
+    .mc-sw{width:18px;height:18px}
+    .mc-btn{min-height:clamp(42px,5.6vh,52px)!important;font-size:clamp(15px,1.4vw,18px)!important}
+    .mc-bar{padding:8px clamp(14px,2.4vw,28px)}.mc-bar b{font-size:15px}
+    @media(max-width:600px){
+      .mc-head .mc-title{font-size:20px!important}.mc-who{font-size:15px!important}.mc-num{font-size:20px!important}.mc-medal-big{font-size:24px!important}
+    }
   </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -286,7 +383,7 @@
 </section>
 <main class="layout">
 <header class="topbar">
-  <div class="top-brand">💃 ลีลาศศิริราช<small>V33</small></div>
+  <div class="top-brand">💃 ลีลาศศิริราช<small>V36</small></div>
   <nav class="tabs">
     <button class="tab active" data-tab="setup"><span class="tab-no">1</span>ตั้งค่าการแข่งขัน</button>
     <button class="tab" data-tab="registration"><span class="tab-no">2</span>ลงชื่อและเลือกจังหวะ</button>
@@ -1337,26 +1434,26 @@ const MEDAL_ICON=["","🥇","🥈","🥉"],MEDAL_NAME=["","เหรียญท
 function mcPages(p){return [...(p.dances||[]).map((d,i)=>({type:"dance",d,i})),{type:"medals"}]}
 function mcCallHTML(d){
   const c=d.call;if(!c||!c.items?.length)return '<div class="mc-wait">ยังไม่มีรายชื่อนักกีฬา<small>Staff ยังไม่ได้ลงทะเบียนผู้แข่งขันในจังหวะนี้</small></div>';
-  return `<div class="mc-call-head${c.tie?" tie":""}">📣 ขอเชิญนักกีฬาลงสนาม • ${escapeHTML(c.label)} • ${c.items.length} รายการ</div><div class="mc-list${c.items.length>3?" many":""}">${c.items.map(f=>{const hex=hexOk(f.hex);return `<div class="mc-item" style="--c:${hex}"><div class="mc-medal-big">📣</div><div class="mc-num">${escapeHTML(f.bib)}</div><div class="mc-who">${escapeHTML(f.name)}<small><span class="mc-tag">สี${escapeHTML(f.color)}</span>${escapeHTML(f.type||"")}</small></div></div>`}).join("")}</div>`;
+  return `<div class="mc-call-head${c.tie?" tie":""}"><span class="ic">📣</span><span>ขอเชิญนักกีฬาลงสนาม<small>${escapeHTML(c.label)} • ${c.items.length} รายการ (เรียงตามหมายเลข)</small></span></div><div class="mc-list${c.items.length>3?" many":""}">${c.items.map(f=>{const hex=hexOk(f.hex);return `<div class="mc-item call" style="--c:${hex}"><div class="mc-num">${escapeHTML(f.bib)}</div><div class="mc-who">${escapeHTML(f.name)}<small><span class="mc-tag">สี${escapeHTML(f.color)}</span>${escapeHTML(f.type||"")}</small></div></div>`}).join("")}</div>`;
 }
 function mcDanceHTML(d,i,n){
   const mode=mcMode||(d.final||!d.call?"result":"call");
   const tabs=`<div class="mc-switch"><button class="${mode==="call"?"on":""}" data-mc-mode="call">📣 เรียกนักกีฬา</button><button class="${mode==="result"?"on":""}" data-mc-mode="result">🏅 ประกาศผล${d.final?"":" (รอผล)"}</button></div>`;
-  if(mode==="call"){const len=String(d.name||"").length,size=len>48?" xlong":len>26?" long":"";return `<div class="mc-head"><div class="mc-count">จังหวะที่ ${i+1} จาก ${n}</div><h1 class="mc-title${size}">${escapeHTML(d.name)}</h1>${tabs}</div><div class="mc-body">${mcCallHTML(d)}</div>`}
+  if(mode==="call"){const len=String(d.name||"").length,size=len>48?" xlong":len>26?" long":"";return `<div class="mc-head"><div class="mc-count"><span class="mc-chip">จังหวะที่ ${i+1} / ${n}</span></div><h1 class="mc-title${size}">${escapeHTML(d.name)}</h1>${tabs}</div><div class="mc-body">${mcCallHTML(d)}</div>`}
   return mcResultHTML(d,i,n).replace('</h1></div>',`</h1>${tabs}</div>`);
 }
 function mcResultHTML(d,i,n){
   const len=String(d.name||"").length,size=len>48?" xlong":len>26?" long":"";
-  const head=`<div class="mc-head"><div class="mc-count">จังหวะที่ ${i+1} จาก ${n}</div><h1 class="mc-title${size}">${escapeHTML(d.name)}</h1></div>`;
-  if(!d.final&&d.finalists?.length)return head+`<div class="mc-body"><div class="mc-count" style="color:#1e40af">🎟 ผู้เข้ารอบชิงชนะเลิศ ${d.finalists.length} คู่ (เรียงตามหมายเลข)</div><div class="mc-list${d.finalists.length>4?" many":""}">${d.finalists.map(f=>{const hex=hexOk(f.hex);return `<div class="mc-item" style="--c:${hex}"><div class="mc-medal-big">✅</div><div class="mc-num">${escapeHTML(f.bib)}</div><div class="mc-who">${escapeHTML(f.name)}<small><span class="mc-tag">สี${escapeHTML(f.color)}</span>เข้ารอบชิงชนะเลิศ</small></div></div>`}).join("")}</div></div>`;
+  const head=`<div class="mc-head"><div class="mc-count"><span class="mc-chip">จังหวะที่ ${i+1} / ${n}</span></div><h1 class="mc-title${size}">${escapeHTML(d.name)}</h1></div>`;
+  if(!d.final&&d.finalists?.length)return head+`<div class="mc-body"><div class="mc-call-head final"><span class="ic">🎟</span><span>ผู้เข้ารอบชิงชนะเลิศ<small>${d.finalists.length} คู่ (เรียงตามหมายเลข)</small></span></div><div class="mc-list${d.finalists.length>4?" many":""}">${d.finalists.map(f=>{const hex=hexOk(f.hex);return `<div class="mc-item call" style="--c:${hex}"><div class="mc-num">${escapeHTML(f.bib)}</div><div class="mc-who">${escapeHTML(f.name)}<small><span class="mc-tag">สี${escapeHTML(f.color)}</span>เข้ารอบชิงชนะเลิศ</small></div></div>`}).join("")}</div></div>`;
   if(!d.final)return head+'<div class="mc-body"><div class="mc-wait">⏳ รอผล<small>ผลจะขึ้นเองเมื่อ Staff กรอกคะแนนครบ</small></div></div>';
-  const rows=(d.winners||[]).map(w=>{const r=Number(w.rank),hex=hexOk(w.hex);return `<div class="mc-item" style="--c:${hex}"><div class="mc-medal-big">${MEDAL_ICON[r]||""}</div><div class="mc-num">${escapeHTML(w.bib)}</div><div class="mc-who">${escapeHTML(w.name)}<small><span class="mc-tag">สี${escapeHTML(w.color)}</span>${MEDAL_NAME[r]||""}</small></div></div>`}).join("");
+  const rows=(d.winners||[]).map(w=>{const r=Number(w.rank),hex=hexOk(w.hex);return `<div class="mc-item mc-r${r}" style="--c:${hex}"><div class="mc-medal-big">${MEDAL_ICON[r]||""}</div><div class="mc-num">${escapeHTML(w.bib)}</div><div class="mc-who">${escapeHTML(w.name)}<small><span class="mc-tag">สี${escapeHTML(w.color)}</span>${MEDAL_NAME[r]||""}</small></div></div>`}).join("");
   return head+`<div class="mc-body"><div class="mc-list${(d.winners||[]).length>4?" many":""}">${rows}</div></div>`;
 }
 function mcMedalsHTML(p){
   const n=(p.dances||[]).filter(d=>d.final).length;
-  const rows=(p.medals||[]).map((m,i)=>`<tr><td class="n">${i+1}</td><td><span class="mc-sw" style="background:${hexOk(m.hex)}"></span>${escapeHTML(m.name)}</td><td class="n">${Number(m.gold)||0}</td><td class="n">${Number(m.silver)||0}</td><td class="n">${Number(m.bronze)||0}</td></tr>`).join("");
-  return `<div class="mc-count">ประกาศผลแล้ว ${n} จาก ${(p.dances||[]).length} จังหวะ</div><h1 class="mc-title">สรุปเหรียญรายสี</h1><div class="scroll" style="border:0;border-radius:18px"><table class="mc-table"><thead><tr><th class="n">อันดับ</th><th>สี</th><th class="n">🥇 ทอง</th><th class="n">🥈 เงิน</th><th class="n">🥉 ทองแดง</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  const rows=(p.medals||[]).map((m,i)=>`<tr class="${i<3&&(m.gold||m.silver||m.bronze)?"top"+(i+1):""}"><td class="n">${i+1}</td><td><span class="mc-sw" style="background:${hexOk(m.hex)}"></span>${escapeHTML(m.name)}</td><td class="n">${Number(m.gold)||0}</td><td class="n">${Number(m.silver)||0}</td><td class="n">${Number(m.bronze)||0}</td></tr>`).join("");
+  return `<div class="mc-head"><div class="mc-count"><span class="mc-chip">ประกาศผลแล้ว ${n} / ${(p.dances||[]).length} จังหวะ</span></div><h1 class="mc-title">🏆 สรุปเหรียญรายสี</h1></div><div class="scroll" style="border:0;border-radius:18px"><table class="mc-table"><thead><tr><th class="n">อันดับ</th><th>สี</th><th class="n">🥇 ทอง</th><th class="n">🥈 เงิน</th><th class="n">🥉 ทองแดง</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 function mcFootUpdate(){
   const f=$("mcFoot");if(!f)return;
@@ -1372,7 +1469,7 @@ function renderMC(){
   const sel=`<select class="mc-select" id="mcDanceSel" aria-label="เลือกจังหวะ">${pages.map((x,i)=>`<option value="${i}" ${i===mcPage?"selected":""}>${x.type==="dance"?`${x.i+1}. ${escapeHTML(x.d.name)}${x.d.final?" ✓":""}`:"🏆 สรุปเหรียญรายสี"}</option>`).join("")}</select>`;
   const dots=pages.map((x,i)=>`<span class="mc-dot${x.type==="dance"&&x.d.final?" done":""}${i===mcPage?" on":""}"></span>`).join("");
   const last=pages.length-1;
-  v.innerHTML=bar.replace('<span class="mc-live"',sel+'<span class="mc-live"')+`<div class="mc-main ${cur.type==="dance"?"is-dance":"is-medals"}${body.includes("mc-list")?" many":""}">${body}</div><div class="mc-nav"><button class="mc-btn" data-mc-nav="-1" ${mcPage===0?"disabled":""}>◀ ก่อนหน้า</button><div class="mc-dots">${dots}</div><button class="mc-btn next" data-mc-nav="1" ${mcPage===last?"disabled":""}>${mcPage===last-1?"สรุปเหรียญ ▶":"ถัดไป ▶"}</button></div>`;
+  v.innerHTML=bar.replace('<span class="mc-live"',sel+'<span class="mc-live"')+`<div class="mc-main ${cur.type==="dance"?"is-dance":"is-medals"}${body.includes("mc-list many")?" many":""}">${body}</div><div class="mc-nav"><button class="mc-btn" data-mc-nav="-1" ${mcPage===0?"disabled":""}>◀ ก่อนหน้า</button><div class="mc-dots">${dots}</div><button class="mc-btn next" data-mc-nav="1" ${mcPage===last?"disabled":""}>${mcPage===last-1?"สรุปเหรียญ ▶":"ถัดไป ▶"}</button></div>`;
   mcFootUpdate();
 }
 function mcGo(step){if(!mcPayload)return;mcJump(mcPage+step)}
