@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>โปรแกรมคะแนนลีลาศกีฬาสีศิริราช V25</title>
+  <title>โปรแกรมคะแนนลีลาศกีฬาสีศิริราช V31</title>
   <style>
     :root{
       --bg:#f3f5fa;--card:#fff;--ink:#1c2940;--muted:#66738b;--line:#dce3ef;
@@ -32,8 +32,11 @@
     .center{text-align:center}.right{text-align:right}.name-cell{white-space:normal;min-width:230px}.pill{display:inline-flex;align-items:center;gap:5px;background:var(--soft);color:#2948aa;border-radius:999px;padding:4px 9px;font-weight:700;font-size:13px;margin:2px}
     .pill.ok{background:#e9f7ef;color:var(--ok)}.pill.warn{background:#fff1d6;color:var(--warn)}.pill.error{background:#fff0f0;color:var(--danger)}
     .error-text{color:var(--danger);font-weight:700}.ok-text{color:var(--ok);font-weight:700}.warn-text{color:var(--warn);font-weight:700}
-    .registration-card{border:1px solid #d7deeb;border-radius:14px;margin:14px 0;background:#fbfcff;overflow:hidden}
-    .registration-head{display:grid;grid-template-columns:145px 180px minmax(240px,1fr) auto;gap:10px;align-items:end;padding:14px;background:#f1f4fb;border-bottom:1px solid #d7deeb}
+    .registration-card{--team:#94a3b8;border:1px solid #d7deeb;border-left:10px solid var(--team);border-radius:14px;margin:24px 0;background:#fff;overflow:visible;box-shadow:0 6px 20px rgba(37,52,82,.09)}.registration-head{border-radius:4px 13px 0 0}
+    .registration-head{display:grid;grid-template-columns:62px 145px 180px minmax(240px,1fr) auto;gap:10px;align-items:end;padding:14px;background:#f1f4fb;background:color-mix(in srgb,var(--team) 15%,#fff);border-bottom:2px solid color-mix(in srgb,var(--team) 35%,#fff)}
+    .bib-badge{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;background:var(--team);color:#fff;font-size:24px;font-weight:800;text-shadow:0 1px 3px rgba(0,0,0,.35);box-shadow:0 4px 10px color-mix(in srgb,var(--team) 40%,transparent)}
+    .registration-card .entry-row{border-color:color-mix(in srgb,var(--team) 22%,#e0e6f0)}
+    .add-reg-bar{display:flex;justify-content:flex-end;margin:6px 0 14px}.add-reg-bar .btn{min-height:48px;padding:10px 22px;font-size:16px}
     .entry-list{padding:12px}.entry-row{display:grid;grid-template-columns:150px minmax(210px,1fr) minmax(280px,1.5fr) minmax(170px,.8fr) auto;gap:10px;align-items:start;padding:12px;border:1px solid #e0e6f0;border-radius:11px;background:#fff;margin-bottom:10px}
     .entry-status{white-space:normal}.dance-picker summary{list-style:none}.dance-picker summary::-webkit-details-marker{display:none}.dance-panel{padding:12px;margin-top:7px;border:1px solid #d5ddec;border-radius:10px;background:#f8faff;min-width:280px}
     .dance-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;max-height:300px;overflow:auto}.dance-choice{display:flex;align-items:center;gap:8px;white-space:normal;cursor:pointer}
@@ -115,6 +118,31 @@
     .gate-event:hover{border-color:#2563eb;background:#f0f6ff}.gate-event b{font-size:17px;color:#1e3a8a}.gate-event span{font-size:13px;color:#475569}
     @media(max-width:600px){.gate{grid-template-columns:minmax(0,1fr);align-content:start;gap:16px}.gate-title{font-size:clamp(60px,18vw,88px)}.gate-card{padding:24px 20px 18px}}
     .gate-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid #e2e8f0;padding-top:14px;font-size:13px}.gate-foot a{color:var(--muted)}
+    .dance-picker{position:relative}
+    .dance-picker[open] summary .btn{box-shadow:0 0 0 3px rgba(49,87,213,.2)}
+    .dance-panel{position:absolute;z-index:40;left:0;top:calc(100% + 6px);width:min(600px,92vw);min-width:0;margin:0;padding:0;background:#fff;border:1px solid #cbd5e5;border-radius:12px;box-shadow:0 18px 50px rgba(37,52,82,.22);overflow:hidden}
+    .dance-panel-head{padding:10px 14px;font-size:13px;color:var(--muted);background:#f5f7fc;border-bottom:1px solid var(--line)}
+    .dance-panel .dance-grid{display:flex;flex-direction:column;gap:2px;max-height:min(360px,55vh);overflow:auto;padding:6px}
+    .dance-panel .dance-choice{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:9px;white-space:normal;cursor:pointer;font-size:15px;line-height:1.4}
+    .dance-panel .dance-choice:hover{background:#f1f5ff}
+    .dance-panel .dance-choice.on{background:var(--soft);font-weight:700;color:#1e3a8a}
+    .dance-panel .dance-choice input{flex:none;width:20px;height:20px}
+    .dance-no{flex:none;display:inline-grid;place-items:center;min-width:26px;height:22px;border-radius:6px;background:#eef1f7;color:var(--muted);font-size:12px;font-weight:700}
+    .dance-choice.on .dance-no{background:var(--primary);color:#fff}
+    .dance-name{flex:1;min-width:0;overflow-wrap:anywhere}
+    .dance-panel-foot{display:flex;justify-content:flex-end;padding:8px 10px;border-top:1px solid var(--line);background:#fafbfe}
+    @media(max-width:700px){.dance-panel{position:static;width:auto;margin-top:6px;box-shadow:0 6px 18px rgba(37,52,82,.12)}}
+    .medal-edit{font:inherit;font-weight:700;padding:6px 8px;border:1px solid #d5dcea;border-radius:9px;background:#fff;min-width:200px;cursor:pointer}
+    .medal-edit.manual{border:2px solid #3157d5;background:#eef3ff}.manual-tag{font-size:12px;color:#3157d5;margin-top:3px}
+    .tie-alert{background:#fff1f0;border:2px solid #f5a8a0;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+    .tie-alert.minor{background:#fff8e6;border-color:#f3d08a}
+    .tie-alert-title{font-size:18px;font-weight:800;color:#b42318}.tie-alert.minor .tie-alert-title{color:#9a5a00}
+    .tie-alert-row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#fff;border-radius:9px;padding:8px 12px;font-size:15px}
+    .btn.danger-solid{background:#d92d20;border-color:#d92d20;color:#fff}.btn.danger-solid:hover{background:#b42318}
+    tr.tie-row td{background:#fff4d6!important}
+    .pill.tie{background:#ffe2df;color:#b42318}
+    .tie-toast{position:fixed;left:50%;top:76px;z-index:90;transform:translate(-50%,-180%);background:#b42318;color:#fff;padding:14px 22px;border-radius:14px;box-shadow:0 16px 40px rgba(180,35,24,.35);font-size:16px;line-height:1.5;max-width:min(640px,92vw);transition:transform .35s ease,opacity .35s;opacity:0;pointer-events:none}
+    .tie-toast.show{transform:translate(-50%,0);opacity:1}.tie-toast b{font-size:18px}.tie-toast small{opacity:.85}
     .cloud-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.cloud-bar .field{min-width:180px;flex:1}.cloud-bar .btn{white-space:nowrap}
     .mc-link{font-family:Consolas,monospace;font-size:13px;background:#f5f7fc;border:1px dashed #b9c4d8;border-radius:8px;padding:7px 9px;word-break:break-all}
     body.mc-mode{background:#eef3fb}body.mc-mode main{display:none!important}
@@ -138,6 +166,65 @@
     .mc-sw{display:inline-block;width:24px;height:24px;border-radius:50%;margin-right:12px;vertical-align:-4px}
     .mc-code{display:flex;gap:10px;flex-wrap:wrap;max-width:520px;margin:40px auto;background:#fff;color:#1c2940;border-radius:16px;padding:20px;box-shadow:0 4px 18px rgba(80,40,20,.1)}.mc-code input{font-size:20px;text-transform:uppercase}
     @media(max-width:600px){.mc-item{grid-template-columns:auto minmax(0,1fr)}.mc-item .mc-who{grid-column:1/-1}.mc-nav{grid-template-columns:1fr 1fr}.mc-dots{grid-column:1/-1;grid-row:1;max-width:none}}
+    /* ---- จอพิธีกร: ปรับขนาดตามเครื่อง (คอม / iPad / มือถือ) ---- */
+    #mcView{min-height:100vh;min-height:100dvh}
+    .mc-bar b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:70vw}
+    .mc-main,.mc-nav{max-width:min(1640px,94vw)}
+    .mc-main{justify-content:center;gap:clamp(12px,2.2vh,22px);padding:clamp(14px,2.6vh,32px) clamp(14px,3vw,36px)}
+    .mc-head{min-width:0}.mc-body{min-width:0;display:flex;flex-direction:column;gap:clamp(8px,1.4vh,14px)}
+    .mc-count{font-size:clamp(14px,min(1.5vw,2.4vh),20px)}
+    .mc-title{font-size:clamp(30px,min(5.6vw,8vh),76px);line-height:1.15;overflow-wrap:anywhere;text-wrap:balance}
+    .mc-title.long{font-size:clamp(26px,min(3.8vw,6vh),58px)}
+    .mc-title.xlong{font-size:clamp(22px,min(3vw,4.8vh),46px)}
+    .mc-list{gap:clamp(8px,1.4vh,14px)}
+    .mc-item{padding:clamp(10px,1.6vh,20px) clamp(12px,1.6vw,22px);gap:clamp(10px,1.4vw,22px);border-left-width:clamp(8px,.8vw,12px)}
+    .mc-medal-big{font-size:clamp(34px,min(4.2vw,7vh),64px)}
+    .mc-num{font-size:clamp(26px,min(3.6vw,6.2vh),56px);border-radius:clamp(10px,1vw,14px)}
+    .mc-who{font-size:clamp(18px,min(2.1vw,3.6vh),32px);line-height:1.3}
+    .mc-wait{font-size:clamp(26px,min(3.4vw,5.6vh),44px);padding:clamp(24px,5vh,48px) 20px}
+    .mc-table{font-size:clamp(18px,min(2.2vw,3.6vh),30px)}.mc-table th,.mc-table td{padding:clamp(8px,1.3vh,12px) clamp(10px,1.4vw,18px)}
+    .mc-btn{min-height:clamp(50px,7vh,64px)}
+    .mc-nav{padding-top:clamp(8px,1.4vh,14px);padding-bottom:clamp(12px,2vh,22px)}
+    /* คอมจอกว้าง และ iPad แนวนอน: ชื่อจังหวะซ้าย รายชื่อขวา */
+    @media(min-width:1000px) and (orientation:landscape){
+      .mc-main.is-dance{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.5fr);gap:clamp(24px,3.4vw,64px);align-items:center;align-content:center}
+      .mc-main.is-dance .mc-head{align-self:center}
+      .mc-main.is-dance .mc-title{font-size:clamp(30px,min(4.2vw,8vh),72px)}
+      .mc-main.is-dance .mc-title.long{font-size:clamp(26px,min(3vw,6.4vh),54px)}
+      .mc-main.is-dance .mc-title.xlong{font-size:clamp(22px,min(2.5vw,5.2vh),44px)}
+      .mc-main.is-medals{max-width:min(1200px,90vw)}
+      /* รายชื่อเยอะ (เช่น ผู้เข้ารอบชิง 6 คู่): ชื่อจังหวะด้านบน รายชื่อ 2 คอลัมน์ */
+      .mc-main.is-dance.many{grid-template-columns:minmax(0,1fr);align-content:center;gap:clamp(10px,1.8vh,20px)}
+      .mc-main.is-dance.many .mc-title{font-size:clamp(26px,min(3.4vw,6vh),56px)}
+      .mc-main.is-dance.many .mc-title.long{font-size:clamp(24px,min(2.8vw,5vh),46px)}
+      .mc-main.is-dance.many .mc-title.xlong{font-size:clamp(20px,min(2.3vw,4.2vh),38px)}
+      .mc-list.many{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
+    .mc-list.many .mc-item{padding:clamp(8px,1.1vh,14px) clamp(10px,1.2vw,18px)}
+    .mc-list.many .mc-medal-big{font-size:clamp(26px,min(2.8vw,5vh),44px)}
+    .mc-list.many .mc-num{font-size:clamp(22px,min(2.5vw,4.4vh),40px)}
+    .mc-list.many .mc-who{font-size:clamp(15px,min(1.6vw,2.8vh),24px)}
+    /* iPad แนวตั้ง / แท็บเล็ต */
+    @media(min-width:601px) and (orientation:portrait){
+      .mc-main{gap:clamp(16px,2.4vh,28px)}
+      .mc-count{font-size:clamp(16px,2.2vw,22px)}
+      .mc-title{font-size:clamp(34px,6.6vw,64px)}.mc-title.long{font-size:clamp(30px,5.2vw,50px)}.mc-title.xlong{font-size:clamp(26px,4.4vw,42px)}
+      .mc-item{padding:clamp(14px,2.2vw,24px)}
+      .mc-medal-big{font-size:clamp(40px,7vw,64px)}.mc-num{font-size:clamp(32px,6vw,56px)}.mc-who{font-size:clamp(20px,3.4vw,32px)}
+      .mc-list.many .mc-medal-big{font-size:clamp(30px,5vw,46px)}.mc-list.many .mc-num{font-size:clamp(26px,4.4vw,40px)}.mc-list.many .mc-who{font-size:clamp(17px,2.7vw,26px)}
+      .mc-wait{font-size:clamp(30px,5vw,46px)}.mc-table{font-size:clamp(20px,3.2vw,30px)}
+    }
+    /* มือถือ */
+    @media(max-width:600px){
+      .mc-bar{padding:10px 14px}.mc-bar b{font-size:15px;max-width:58vw}.mc-live{font-size:12px}
+      .mc-main{padding:14px 14px 6px}
+      .mc-title{font-size:clamp(26px,8vw,36px)}.mc-title.long{font-size:clamp(22px,6.4vw,30px)}.mc-title.xlong{font-size:clamp(19px,5.4vw,25px)}
+      .mc-item{grid-template-columns:auto auto minmax(0,1fr);padding:12px;gap:10px}
+      .mc-item .mc-who{grid-column:auto}
+      .mc-medal-big{font-size:30px}.mc-num{font-size:24px;min-width:1.9em;padding:2px 6px}.mc-who{font-size:16px}.mc-who small{font-size:12px}
+      .mc-nav{grid-template-columns:1fr 1fr;padding:8px 14px 14px}.mc-dots{grid-column:1/-1;grid-row:1}.mc-btn{min-height:50px;font-size:17px}
+      .mc-table{font-size:17px}
+    }
     @media print{@page{size:A4 landscape;margin:9mm}main{display:none!important}#printArea{display:block!important}.report{font-size:9px}}
   </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -188,7 +275,7 @@
 </section>
 <main class="layout">
 <header class="topbar">
-  <div class="top-brand">💃 ลีลาศศิริราช<small>V25</small></div>
+  <div class="top-brand">💃 ลีลาศศิริราช<small>V31</small></div>
   <nav class="tabs">
     <button class="tab active" data-tab="setup"><span class="tab-no">1</span>ตั้งค่าการแข่งขัน</button>
     <button class="tab" data-tab="registration"><span class="tab-no">2</span>ลงชื่อและเลือกจังหวะ</button>
@@ -252,12 +339,12 @@
     <div class="card">
       <div class="card-head">
         <div><h2>ลงชื่อคู่แข่งขันและเลือกจังหวะ</h2><div class="hint">หมายเลขแข่งขันใช้ 2 หลัก เริ่มต้น 01 หนึ่งหมายเลขเพิ่มคู่หญิงได้หลายคน และแต่ละคู่เลือกจังหวะต่างกันได้</div></div>
-        <button class="btn primary" id="addRegistrationBtn">+ เพิ่มหมายเลขแข่งขัน</button>
       </div>
       <div class="notice">
         ในแต่ละหมายเลขสามารถเพิ่ม <b>คู่ชาย–หญิง</b>, <b>คู่หญิง–หญิง</b>, <b>Solo ชาย</b> หรือ <b>Solo หญิง</b> ได้ การเลือกจังหวะซ้ำกันหลายรายการภายในหมายเลขเดียวกันจะถูกแจ้งเตือน เพื่อป้องกันหมายเลขเดียวกันปรากฏซ้ำในจังหวะเดียวกัน
       </div>
       <div id="registrationList"></div>
+      <div class="add-reg-bar"><button class="btn primary" id="addRegistrationBtn">+ เพิ่มหมายเลขแข่งขัน</button></div>
       <div id="registrationWarnings"></div>
     </div>
   </section>
@@ -284,7 +371,7 @@
 
     <div class="card">
       <div class="card-head"><div><h2>ผลการแข่งขันแบบละเอียด</h2><div class="hint">แสดงคะแนนรอบ 1 และรอบตัดสินเพิ่มเติม โดยเก็บคะแนนเดิมไว้ครบถ้วน</div></div><div class="field" style="min-width:260px"><label>เลือกจังหวะ/รายการ</label><select id="resultDanceSelect"></select></div></div>
-      <div id="detailedResult"></div>
+      <div class="notice" style="margin-bottom:10px">✎ <b>มอบเหรียญเพิ่ม/แก้เหรียญ:</b> เลือกในช่อง “เหรียญ / ผล” ได้เลย เช่น ให้อันดับ 4 ได้ทองแดงร่วม • เลือก “(ตามคะแนน)” เพื่อกลับเป็นค่าเดิม • จอพิธีกรและไฟล์ Excel อัปเดตตาม</div><div id="detailedResult"></div>
     </div>
 
     <div class="card">
@@ -377,6 +464,7 @@ function convertV3(old){
   }
   return base;
 }
+function cleanMedals(m){const o={};if(m&&typeof m==="object")for(const[k,v]of Object.entries(m)){const n=Number(v);if([0,1,2,3].includes(n))o[String(k)]=n}return o}
 function normalizeState(raw){
   if(!raw||typeof raw!=="object")throw new Error("โครงสร้างข้อมูลไม่ถูกต้อง");
   if(raw.version===3)return convertV3(raw);
@@ -386,7 +474,7 @@ function normalizeState(raw){
   d.colors=ensureSevenColors(raw.colors);
   d.judges=Array.isArray(raw.judges)?raw.judges.map((j,i)=>({id:String(j.id||uid()),name:String(j.name||`กรรมการ ${i+1}`)})):d.judges;
   while(d.judges.length<3)d.judges.push({id:uid(),name:`กรรมการ ${d.judges.length+1}`});
-  d.dances=Array.isArray(raw.dances)&&raw.dances.length?raw.dances.map((x,i)=>({id:String(x.id||uid()),name:String(x.name||`จังหวะ ${i+1}`),format:x.format==="semi"?"semi":"single"})):d.dances;
+  d.dances=Array.isArray(raw.dances)&&raw.dances.length?raw.dances.map((x,i)=>({id:String(x.id||uid()),name:String(x.name||`จังหวะ ${i+1}`),format:x.format==="semi"?"semi":"single",medals:cleanMedals(x.medals)})):d.dances;
   d.registrations=Array.isArray(raw.registrations)?raw.registrations.map((r,i)=>({
     id:String(r.id||uid()),bib:String(r.bib||String(i+1).padStart(2,"0")).replace(/\D/g,"").slice(0,2),
     colorId:String(r.colorId||d.colors[0].id),maleName:String(r.maleName||""),
@@ -499,12 +587,15 @@ function ensureRound1(danceId){
 function stageRounds(danceId,stage){return ensureRound1(danceId).filter(r=>r.stage===stage)}
 function stageBase(danceId,stage){return stageRounds(danceId,stage).find(r=>r.kind==="base")||null}
 function activeStage(danceId){return isSemi(danceId)&&!stageBase(danceId,"final")?"semi":"final"}
+const MAX_TIE=5;
+function tieTitle(stage,rank){if(stage==="semi")return `ชิงสิทธิ์เข้ารอบชิง (อันดับ ${rank})`;return rank===1?"ชิงเหรียญทอง":rank===2?"ชิงเหรียญเงิน":rank===3?"ชิงเหรียญทองแดง":`ชิงอันดับ ${rank}`}
 function roundLabel(danceId,round){
   const semi=isSemi(danceId);
   if(round.kind==="base")return semi?(round.stage==="semi"?"รอบรองชนะเลิศ":"รอบชิงชนะเลิศ"):"รอบ 1";
   const tieNo=stageRounds(danceId,round.stage).filter(r=>r.kind==="tie").indexOf(round)+1;
-  if(!semi)return `รอบ ${tieNo+1} – ตัดสินอันดับ ${round.targetRank}`;
-  return `${round.stage==="semi"?"รองฯ":"ชิงฯ"} ตัดสินเสมอ ${tieNo} (อันดับ ${round.targetRank})`;
+  const t=`แข่งใหม่${tieTitle(round.stage,round.targetRank)}`;
+  if(!semi)return `รอบ ${tieNo+1} – ${t}`;
+  return `${round.stage==="semi"?"รองฯ":"ชิงฯ"} ${t}`;
 }
 function findEntryRecord(entryId){return allEntryRecords().find(r=>r.id===entryId)}
 function roundParticipants(danceId,round){
@@ -570,6 +661,13 @@ function finalRanking(danceId){
   for(const g of (sr?.groups||[])){const rest=g.ids.filter(id=>!finalIds.has(id));if(!rest.length)continue;groups.push({ids:rest,total:g.total,rankStart:position,stage:"semi"});rest.forEach(id=>rankMap.set(id,position));position+=rest.length}
   return {...fr,groups,rankMap,finalIds};
 }
+// คะแนนเสมอที่ต้องแข่งใหม่จริง: เสมอในอันดับ 1–3 (มีผลต่อเหรียญ) หรือเสมอที่จุดตัดเข้ารอบชิง
+function importantTies(danceId){
+  const stage=activeStage(danceId);
+  if(stage==="semi"){const q=qualifyInfo(danceId);return q.cutTie?[q.cutTie]:[]}
+  const fr=stageRanking(danceId,"final");if(!fr||fr.incompleteIds.length)return [];
+  return fr.groups.filter(g=>g.ids.length>1&&g.rankStart<=3);
+}
 function candidateTieGroups(danceId,stage){
   if(stage==="semi"){const q=qualifyInfo(danceId);return q.cutTie?[q.cutTie]:[]}
   const fr=stageRanking(danceId,"final");return fr?fr.groups.filter(g=>g.ids.length>1):[];
@@ -598,15 +696,16 @@ function dancePickerHTML(reg,entry){
   const selected=state.dances.filter(d=>entry.dances.includes(d.id));
   return `<details class="dance-picker" data-entry-details="${entry.id}" ${openDanceEntryId===entry.id?"open":""}>
     <summary><span class="btn primary small">เลือกจังหวะ (${selected.length}) ▾</span></summary>
-    <div class="dance-panel"><div class="hint" style="margin-bottom:8px">เลือกได้หลายจังหวะ</div><div class="dance-grid">${state.dances.map(d=>`<label class="dance-choice"><input type="checkbox" data-entry-dance="${entry.id}" data-dance-id="${d.id}" ${entry.dances.includes(d.id)?"checked":""}> ${escapeHTML(d.name)}</label>`).join("")}</div></div>
+    <div class="dance-panel"><div class="dance-panel-head">เลือกได้หลายจังหวะ • เลือกแล้ว ${selected.length} จาก ${state.dances.length}</div><div class="dance-grid">${state.dances.map((d,i)=>`<label class="dance-choice${entry.dances.includes(d.id)?" on":""}"><input type="checkbox" data-entry-dance="${entry.id}" data-dance-id="${d.id}" ${entry.dances.includes(d.id)?"checked":""}><span class="dance-no">${i+1}</span><span class="dance-name">${escapeHTML(d.name)}</span></label>`).join("")}</div><div class="dance-panel-foot"><button type="button" class="btn primary small" data-close-picker="${entry.id}">เสร็จ ✓</button></div></div>
   </details><div style="margin-top:6px;white-space:normal">${selected.length?selected.map(d=>`<span class="pill">${escapeHTML(d.name)}</span>`).join(""):'<span class="hint">ยังไม่ได้เลือกจังหวะ</span>'}</div>`;
 }
 function renderRegistrations(){
   const validation=getValidation();
   $("registrationList").innerHTML=state.registrations.map(reg=>{
     const rw=validation.regWarnings.get(reg.id)||[];
-    return `<article class="registration-card" data-registration-card="${reg.id}">
+    return `<article class="registration-card" data-registration-card="${reg.id}" style="--team:${escapeHTML(colorById(reg.colorId).hex)}">
       <div class="registration-head">
+        <div class="bib-badge" data-bib-badge="${reg.id}" title="สี${escapeHTML(colorById(reg.colorId).name)}">${escapeHTML(reg.bib||"–")}</div>
         <div class="field"><label>หมายเลขแข่งขัน</label><input inputmode="numeric" maxlength="2" data-reg-id="${reg.id}" data-reg-field="bib" value="${escapeHTML(reg.bib)}" placeholder="01"></div>
         <div class="field"><label>สี</label><select data-reg-id="${reg.id}" data-reg-field="colorId">${state.colors.map(c=>`<option value="${c.id}" ${c.id===reg.colorId?"selected":""}>${escapeHTML(c.name)}</option>`).join("")}</select></div>
         <div class="field"><label>ชื่อผู้แข่งขันชาย <span class="hint">(เว้นว่างได้ หากมีเฉพาะ Solo หญิง หรือคู่หญิง–หญิง)</span></label><input data-reg-id="${reg.id}" data-reg-field="maleName" value="${escapeHTML(reg.maleName)}" placeholder="ชื่อ–นามสกุลนักกีฬาชาย"></div>
@@ -635,7 +734,7 @@ function renderRegistrations(){
         <span data-reg-status="${reg.id}">${rw.length?`<span class="pill error">${escapeHTML(rw.join("; "))}</span>`:`${colorChip(reg.colorId)}`}</span>
       </div>
     </article>`;
-  }).join("")||'<div class="empty">ยังไม่มีผู้สมัคร กด “เพิ่มหมายเลขแข่งขัน” เพื่อเริ่มต้น</div>';
+  }).join("")||'<div class="empty">ยังไม่มีผู้สมัคร กด “+ เพิ่มหมายเลขแข่งขัน” ด้านล่างเพื่อเริ่มต้น</div>';
   refreshRegistrationStatus();
 }
 // อัปเดตเฉพาะป้ายสถานะ (ไม่วาดหน้าใหม่ เคอร์เซอร์จึงไม่หลุด)
@@ -664,9 +763,12 @@ function renderTieControls(){
   const bibs=ids=>ids.map(id=>{const r=findEntryRecord(id);return r?r.reg.bib:"?"}).sort().join(", ");
   let html='<div class="notice">';
   if(semi)html+=`<div style="margin-bottom:8px"><b>รูปแบบ: รอบรองชนะเลิศ → รอบชิงชนะเลิศ (คัด ${QUALIFY} คู่)</b> • ตอนนี้อยู่ที่${stage==="semi"?"รอบรองชนะเลิศ":"รอบชิงชนะเลิศ"}</div>`;
-  if(last.kind==="tie"&&!roundComplete(danceId,last))html+=`กรุณากรอกคะแนน${escapeHTML(roundLabel(danceId,last))}ให้ครบก่อน`;
-  else if(groups.length&&ties.length>=2)html+='จัดรอบตัดสินเสมอครบ 2 รอบแล้ว หากยังเสมอสามารถแก้ไขคะแนน หรือลบรอบล่าสุดแล้วจัดใหม่ได้';
-  else if(groups.length)html+=`<div class="button-row"><div class="field" style="min-width:330px"><label>${stage==="semi"?"คะแนนเสมอที่จุดตัดเข้ารอบชิง":"อันดับที่ต้องจัดรอบตัดสิน"}</label><select id="tieRankSelect">${groups.map(g=>`<option value="${g.rankStart}">อันดับ ${g.rankStart}: หมายเลข ${bibs(g.ids)}</option>`).join("")}</select></div><button class="btn primary" id="addTieRoundBtn">+ เพิ่มรอบตัดสินเสมอ</button></div>`;
+  const imp=new Set(importantTies(danceId).map(g=>g.rankStart));
+  const tieRow=g=>`<div class="tie-alert-row"><span>หมายเลข <b>${bibs(g.ids)}</b> ได้ <b>${formatScore(g.total)}</b> คะแนนเท่ากันที่ <b>อันดับ ${g.rankStart}</b>${stage==="semi"?" (จุดตัดเข้ารอบชิง)":g.rankStart<=3?` → ต้องแข่งใหม่${tieTitle(stage,g.rankStart)}`:" (ไม่มีผลต่อเหรียญ)"}</span>${ties.length<MAX_TIE?`<button class="btn ${imp.has(g.rankStart)?"danger-solid":""}" data-tie-rank="${g.rankStart}">▶ แข่งใหม่${tieTitle(stage,g.rankStart)}</button>`:""}</div>`;
+  if(last.kind==="tie"&&!roundComplete(danceId,last))html+=`<div class="tie-alert minor"><div class="tie-alert-title">⏳ กำลังแข่งใหม่: ${escapeHTML(roundLabel(danceId,last))}</div><div>กรอกคะแนนรอบนี้ให้ครบ ระบบจะจัดอันดับใหม่ให้อัตโนมัติ</div></div>`;
+  else if(groups.length&&ties.length>=MAX_TIE)html+=`<div class="tie-alert"><div class="tie-alert-title">⚠ แข่งใหม่ครบ ${MAX_TIE} รอบแล้วยังเสมอ</div>${groups.map(tieRow).join("")}<div>ให้กรรมการพิจารณาตัดสิน แล้วแก้ไขคะแนนรอบล่าสุด หรือลบรอบล่าสุดแล้วจัดใหม่</div></div>`;
+  else if(groups.length&&imp.size)html+=`<div class="tie-alert"><div class="tie-alert-title">⚠ คะแนนเท่ากัน – ต้องแข่งใหม่</div>${groups.filter(g=>imp.has(g.rankStart)).map(tieRow).join("")}${groups.filter(g=>!imp.has(g.rankStart)).map(tieRow).join("")}</div>`;
+  else if(groups.length)html+=`<div class="tie-alert minor"><div class="tie-alert-title">มีคะแนนเท่ากันในอันดับที่ไม่มีผลต่อเหรียญ</div>${groups.map(tieRow).join("")}<div class="hint">จะแข่งใหม่หรือไม่ก็ได้ ผลเหรียญประกาศได้ตามปกติ</div></div>`;
   else if(stage==="semi"){
     const q=qualifyInfo(danceId);
     html+=q.ready?`<div>✅ ได้ผู้เข้ารอบชิงชนะเลิศ ${q.ids.length} คู่: หมายเลข <b>${bibs(q.ids)}</b></div><div style="margin-top:9px"><button class="btn success" id="startFinalBtn">เริ่มรอบชิงชนะเลิศ (${q.ids.length} คู่) ▶</button></div>`:escapeHTML(q.reason);
@@ -687,14 +789,22 @@ function renderScoreTable(){
   const invalid=invalidEntriesForDance(scoreDanceId);$("scoreWarnings").innerHTML=invalid.length?`<div class="notice error-text">มี ${invalid.length} รายการที่เลือกจังหวะนี้แต่ข้อมูลยังไม่สมบูรณ์ กรุณาแก้ไขในหน้าลงชื่อ</div>`:"";
   updateScoringDerived();
 }
-function updateScoringDerived(){
+let lastTieSig={};
+function tieToast(html){let t=$("tieToast");if(!t){t=document.createElement("div");t.id="tieToast";t.className="tie-toast";t.setAttribute("role","alert");document.body.appendChild(t)}t.innerHTML=html;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),7000)}
+function updateScoringDerived(fromInput){
   const round=currentScoreRound();const results=roundResults(scoreDanceId,round);const final=finalRanking(scoreDanceId);
+  const imp=importantTies(scoreDanceId),tieOf=new Map();imp.forEach(g=>g.ids.forEach(id=>tieOf.set(id,g.rankStart)));
+  const sig=imp.map(g=>g.rankStart+":"+[...g.ids].sort().join(",")).join("|");
+  if(fromInput&&sig&&sig!==lastTieSig[scoreDanceId]){const bib=id=>findEntryRecord(id)?.reg.bib||"?";tieToast(`<b>⚠ คะแนนเท่ากัน – ต้องแข่งใหม่</b><br>${imp.map(g=>`หมายเลข ${g.ids.map(bib).sort().join(", ")} ได้ ${formatScore(g.total)} คะแนนเท่ากัน → แข่งใหม่${tieTitle(activeStage(scoreDanceId),g.rankStart)}`).join("<br>")}<br><small>กดปุ่ม “จัดแข่งใหม่” ด้านบนตาราง</small>`)}
+  lastTieSig[scoreDanceId]=sig;
   const semiView=round.stage==="semi"&&isSemi(scoreDanceId),q=semiView?qualifyInfo(scoreDanceId):null;
   for(const row of results){
     const id=row.record.id;const totalEl=document.querySelector(`[data-total-entry="${CSS.escape(id)}"]`);const rrEl=document.querySelector(`[data-round-rank-entry="${CSS.escape(id)}"]`);const fEl=document.querySelector(`[data-final-entry="${CSS.escape(id)}"]`);const statusEl=document.querySelector(`[data-score-status="${CSS.escape(id)}"]`);
     if(totalEl)totalEl.textContent=formatScore(row.total);if(rrEl)rrEl.textContent=row.roundRank??"–";
     if(semiView){const sRank=q.ranking?.rankMap.get(id);if(fEl)fEl.innerHTML=!sRank?"–":`อันดับ ${sRank}${q.ready?(q.ids.includes(id)?' <span class="pill ok">✅ เข้ารอบชิง</span>':' <span class="pill">ไม่เข้ารอบ</span>'):(q.cutTie?.ids.includes(id)?' <span class="pill warn">เสมอที่จุดตัด</span>':(q.ids.includes(id)?' <span class="pill ok">เข้ารอบ</span>':""))}`}
+    else if(tieOf.has(id)&&round.stage===activeStage(scoreDanceId)){if(fEl)fEl.innerHTML=`<span class="pill tie">⚠ เสมอ อันดับ ${tieOf.get(id)}</span>`}
     else{const finalRank=final.rankMap.get(id);if(fEl)fEl.innerHTML=finalRank?`<span class="${medalClass(finalRank)}">${finalRank<=3?medalLabel(finalRank):`อันดับ ${finalRank}`}</span>`:"–"}
+    document.querySelector(`[data-score-row="${CSS.escape(id)}"]`)?.classList.toggle("tie-row",tieOf.has(id)&&round.stage===activeStage(scoreDanceId));
     if(statusEl)statusEl.innerHTML=row.complete?'<span class="pill ok">คะแนนครบ</span>':`<span class="pill warn">${row.count}/${state.judges.length}</span>`;
   }
   renderTieControls();
@@ -708,9 +818,18 @@ function finalRowsForDance(danceId){
   const ranking=finalRanking(danceId);const baseMap=new Map(ranking.baseResults.map(r=>[r.record.id,r]));
   return validEntriesForDance(danceId).map(record=>({record,rank:ranking.rankMap.get(record.id)??null,base:baseMap.get(record.id),latestRound:latestCompletedRoundForEntry(danceId,record.id)})).sort((a,b)=>(a.rank??999)-(b.rank??999)||sortByBib(a.record,b.record));
 }
-function winnersForDance(danceId){const d=state.dances.find(x=>x.id===danceId);if(!d||!danceStatus(d).final)return [];return finalRowsForDance(danceId).filter(r=>r.rank>=1&&r.rank<=3)}
+// เหรียญที่ได้จริง: staff กำหนดเองได้ (0 = ไม่มีเหรียญ) ถ้าไม่กำหนดใช้ตามอันดับ 1–3
+function medalOverride(danceId,entryId){const d=state.dances.find(x=>x.id===danceId);const v=d?.medals?.[entryId];return v===undefined?undefined:v}
+function medalOf(danceId,entryId,rank){const o=medalOverride(danceId,entryId);if(o!==undefined)return o||null;return rank>=1&&rank<=3?rank:null}
+function winnersForDance(danceId){const d=state.dances.find(x=>x.id===danceId);if(!d||!danceStatus(d).final)return [];return finalRowsForDance(danceId).map(r=>({...r,placing:r.rank,rank:medalOf(danceId,r.record.id,r.rank),manual:medalOverride(danceId,r.record.id)!==undefined})).filter(r=>r.rank>=1&&r.rank<=3).sort((a,b)=>a.rank-b.rank||(a.placing??999)-(b.placing??999))}
+function medalCellHTML(danceId,row){
+  const auto=row.rank>=1&&row.rank<=3?row.rank:0,o=medalOverride(danceId,row.record.id),cur=medalOf(danceId,row.record.id,row.rank)||0;
+  const d=state.dances.find(x=>x.id===danceId);if(!d||!danceStatus(d).final)return `<span class="${medalClass(cur)}">${medalLabel(cur)}</span>`;
+  const opt=(v,t)=>`<option value="${v}" ${o!==undefined&&o===v?"selected":""}>${t}</option>`;
+  return `<select class="medal-edit ${o!==undefined?"manual":""} ${medalClass(cur)}" data-medal-entry="${escapeHTML(row.record.id)}" title="staff เลือกเหรียญเองได้"><option value="auto" ${o===undefined?"selected":""}>${auto?medalLabel(auto):"– ไม่มีเหรียญ"} (ตามคะแนน)</option>${opt(1,"🥇 ทอง")}${opt(2,"🥈 เงิน")}${opt(3,"🥉 ทองแดง")}${opt(0,"– ไม่มีเหรียญ")}</select>${o!==undefined?'<div class="manual-tag">✎ staff กำหนดเอง</div>':""}`;
+}
 function winnerCardsHTML(){
-  return state.dances.map(d=>{const winners=winnersForDance(d.id);return `<article class="winner-card"><h3>${escapeHTML(d.name)}</h3>${winners.length?`<table><thead><tr><th>เหรียญ</th><th>หมายเลข</th><th>ผู้แข่งขัน</th><th>สี</th><th>รอบตัดสิน</th></tr></thead><tbody>${winners.map(w=>`<tr><td class="${medalClass(w.rank)}">${medalLabel(w.rank)}</td><td><b>${escapeHTML(w.record.reg.bib)}</b></td><td class="name-cell">${escapeHTML(entryLabel(w.record.reg,w.record.entry))}</td><td>${escapeHTML(colorById(w.record.reg.colorId).name)}</td><td>${escapeHTML(roundLabel(d.id,w.latestRound))}</td></tr>`).join("")}</tbody></table>`:`<div class="empty">⏳ รอผล – ${escapeHTML(danceStatus(d).reason)}</div>`}</article>`}).join("");
+  return state.dances.map(d=>{const winners=winnersForDance(d.id);return `<article class="winner-card"><h3>${escapeHTML(d.name)}</h3>${winners.length?`<table><thead><tr><th>เหรียญ</th><th>หมายเลข</th><th>ผู้แข่งขัน</th><th>สี</th><th>รอบตัดสิน</th></tr></thead><tbody>${winners.map(w=>`<tr><td class="${medalClass(w.rank)}">${medalLabel(w.rank)}</td><td><b>${escapeHTML(w.record.reg.bib)}</b></td><td class="name-cell">${escapeHTML(entryLabel(w.record.reg,w.record.entry))}</td><td>${escapeHTML(colorById(w.record.reg.colorId).name)}</td><td>${w.manual?'<span class="manual-tag">✎ staff มอบเหรียญ</span>':escapeHTML(roundLabel(d.id,w.latestRound))}</td></tr>`).join("")}</tbody></table>`:`<div class="empty">⏳ รอผล – ${escapeHTML(danceStatus(d).reason)}</div>`}</article>`}).join("");
 }
 function qualifyCell(danceId,id){
   if(!isSemi(danceId))return null;
@@ -721,8 +840,8 @@ function qualifyCell(danceId,id){
   return q.cutTie?.ids.includes(id)?'<span class="pill warn">เสมอที่จุดตัด</span>':"–";
 }
 function detailedResultHTML(danceId){
-  const rounds=ensureRound1(danceId);const rows=finalRowsForDance(danceId);
-  return `<div class="scroll"><table><thead><tr><th class="center">อันดับ</th><th>เหรียญ / ผล</th><th class="center">หมายเลข</th><th>ผู้แข่งขัน</th><th>ประเภท</th><th>สี</th>${rounds.map(r=>`<th class="center">${escapeHTML(roundLabel(danceId,r))}</th>`).join("")}<th class="center">สถานะคะแนน</th></tr></thead><tbody>${rows.map(row=>{const qc=qualifyCell(danceId,row.record.id);return `<tr class="${qc?"":row.rank===1?"rank-1":row.rank===2?"rank-2":row.rank===3?"rank-3":""}"><td class="center"><b>${row.rank??"–"}</b></td><td class="${qc?"":medalClass(row.rank)}">${qc??medalLabel(row.rank)}</td><td class="center"><b>${escapeHTML(row.record.reg.bib)}</b></td><td class="name-cell">${escapeHTML(entryLabel(row.record.reg,row.record.entry))}</td><td>${escapeHTML(entryTypeLabel(row.record.entry.type))}</td><td>${colorChip(row.record.reg.colorId)}</td>${rounds.map(r=>{const t=totalForEntryInRound(danceId,r,row.record.id);return `<td class="center">${t===null?"–":formatScore(t)}</td>`}).join("")}<td class="center">${!row.base?'<span class="pill">–</span>':row.base.complete?'<span class="pill ok">ครบ</span>':`<span class="pill warn">${row.base.count}/${state.judges.length}</span>`}</td></tr>`}).join("")||'<tr><td colspan="30" class="empty">ไม่มีผู้สมัคร</td></tr>'}</tbody></table></div>`;
+  const rounds=ensureRound1(danceId);const rows=finalRowsForDance(danceId);const tieIds=new Set(importantTies(danceId).flatMap(g=>g.ids));
+  return `<div class="scroll"><table><thead><tr><th class="center">อันดับ</th><th>เหรียญ / ผล</th><th class="center">หมายเลข</th><th>ผู้แข่งขัน</th><th>ประเภท</th><th>สี</th>${rounds.map(r=>`<th class="center">${escapeHTML(roundLabel(danceId,r))}</th>`).join("")}<th class="center">สถานะคะแนน</th></tr></thead><tbody>${rows.map(row=>{const qc=qualifyCell(danceId,row.record.id)||(tieIds.has(row.record.id)?'<span class="pill tie">⚠ เสมอ – รอแข่งใหม่</span>':null);const m=medalOf(danceId,row.record.id,row.rank);return `<tr class="${qc?"":m===1?"rank-1":m===2?"rank-2":m===3?"rank-3":""}"><td class="center"><b>${row.rank??"–"}</b></td><td>${qc??medalCellHTML(danceId,row)}</td><td class="center"><b>${escapeHTML(row.record.reg.bib)}</b></td><td class="name-cell">${escapeHTML(entryLabel(row.record.reg,row.record.entry))}</td><td>${escapeHTML(entryTypeLabel(row.record.entry.type))}</td><td>${colorChip(row.record.reg.colorId)}</td>${rounds.map(r=>{const t=totalForEntryInRound(danceId,r,row.record.id);return `<td class="center">${t===null?"–":formatScore(t)}</td>`}).join("")}<td class="center">${!row.base?'<span class="pill">–</span>':row.base.complete?'<span class="pill ok">ครบ</span>':`<span class="pill warn">${row.base.count}/${state.judges.length}</span>`}</td></tr>`}).join("")||'<tr><td colspan="30" class="empty">ไม่มีผู้สมัคร</td></tr>'}</tbody></table></div>`;
 }
 function medalStats(){
   const map=new Map(state.colors.map(c=>[c.id,{color:c,gold:0,silver:0,bronze:0}]));
@@ -746,11 +865,11 @@ function reportWinnerTable(dance){
   const winners=winnersForDance(dance.id);return `<section><h3>${escapeHTML(dance.name)}</h3><table><thead><tr><th>เหรียญ</th><th>หมายเลข</th><th>ผู้แข่งขัน</th><th>ประเภท</th><th>สี</th><th>รอบตัดสิน</th><th>คะแนนรอบตัดสิน</th></tr></thead><tbody>${winners.map(w=>`<tr><td>${medalLabel(w.rank)}</td><td>${escapeHTML(w.record.reg.bib)}</td><td>${escapeHTML(entryLabel(w.record.reg,w.record.entry))}</td><td>${escapeHTML(entryTypeLabel(w.record.entry.type))}</td><td>${escapeHTML(colorById(w.record.reg.colorId).name)}</td><td>${escapeHTML(roundLabel(dance.id,w.latestRound))}</td><td>${formatScore(totalForEntryInRound(dance.id,w.latestRound,w.record.id))}</td></tr>`).join("")||`<tr><td colspan="7">รอผล – ${escapeHTML(danceStatus(dance).reason)}</td></tr>`}</tbody></table></section>`;
 }
 function reportDetailTable(dance){
-  const rounds=ensureRound1(dance.id);const rows=finalRowsForDance(dance.id);return `<section><h3>ผลละเอียด: ${escapeHTML(dance.name)}</h3><table><thead><tr><th>อันดับ</th><th>เหรียญ</th><th>หมายเลข</th><th>ผู้แข่งขัน</th><th>ประเภท</th><th>สี</th>${rounds.map(r=>`<th>${escapeHTML(roundLabel(dance.id,r))}</th>`).join("")}</tr></thead><tbody>${rows.map(row=>`<tr><td>${row.rank??"–"}</td><td>${(qualifyCell(dance.id,row.record.id)||"").replace(/<[^>]+>/g,"")||medalLabel(row.rank)}</td><td>${escapeHTML(row.record.reg.bib)}</td><td>${escapeHTML(entryLabel(row.record.reg,row.record.entry))}</td><td>${escapeHTML(entryTypeLabel(row.record.entry.type))}</td><td>${escapeHTML(colorById(row.record.reg.colorId).name)}</td>${rounds.map(r=>`<td>${formatScore(totalForEntryInRound(dance.id,r,row.record.id))}</td>`).join("")}</tr>`).join("")}</tbody></table></section>`;
+  const rounds=ensureRound1(dance.id);const rows=finalRowsForDance(dance.id);return `<section><h3>ผลละเอียด: ${escapeHTML(dance.name)}</h3><table><thead><tr><th>อันดับ</th><th>เหรียญ</th><th>หมายเลข</th><th>ผู้แข่งขัน</th><th>ประเภท</th><th>สี</th>${rounds.map(r=>`<th>${escapeHTML(roundLabel(dance.id,r))}</th>`).join("")}</tr></thead><tbody>${rows.map(row=>`<tr><td>${row.rank??"–"}</td><td>${(qualifyCell(dance.id,row.record.id)||"").replace(/<[^>]+>/g,"")||medalLabel(medalOf(dance.id,row.record.id,row.rank))}</td><td>${escapeHTML(row.record.reg.bib)}</td><td>${escapeHTML(entryLabel(row.record.reg,row.record.entry))}</td><td>${escapeHTML(entryTypeLabel(row.record.entry.type))}</td><td>${escapeHTML(colorById(row.record.reg.colorId).name)}</td>${rounds.map(r=>`<td>${formatScore(totalForEntryInRound(dance.id,r,row.record.id))}</td>`).join("")}</tr>`).join("")}</tbody></table></section>`;
 }
 function buildPrintReport(){
   const scope=$("reportScope").value;const dances=scope==="all"?state.dances:state.dances.filter(d=>d.id===resultDanceId);
-  return `<div class="report"><h1>${escapeHTML(state.event.name)}</h1><div class="meta">วันที่ ${escapeHTML(state.event.date||"–")} | สถานที่ ${escapeHTML(state.event.location||"–")} | กรรมการ ${state.judges.length} ท่าน | คะแนนเต็มท่านละ 20</div><h2>ผลการแข่งขันแบบละเอียด</h2>${dances.map(reportDetailTable).join("")}<h2>ผู้ได้รับเหรียญแต่ละจังหวะ</h2>${dances.map(reportWinnerTable).join("")}${scope==="all"?`<h2>สรุปเหรียญรายสี</h2>${medalSummaryHTML()}`:""}<p>คะแนนเท่ากันสามารถจัดรอบตัดสินเสมอได้ 2 รอบ • จังหวะที่มีรอบรองชนะเลิศ คัดผู้เข้ารอบชิง ${QUALIFY} คู่ และเหรียญคิดจากรอบชิงชนะเลิศ • คะแนนทุกรอบอยู่ในรายงาน</p></div>`;
+  return `<div class="report"><h1>${escapeHTML(state.event.name)}</h1><div class="meta">วันที่ ${escapeHTML(state.event.date||"–")} | สถานที่ ${escapeHTML(state.event.location||"–")} | กรรมการ ${state.judges.length} ท่าน | คะแนนเต็มท่านละ 20</div><h2>ผลการแข่งขันแบบละเอียด</h2>${dances.map(reportDetailTable).join("")}<h2>ผู้ได้รับเหรียญแต่ละจังหวะ</h2>${dances.map(reportWinnerTable).join("")}${scope==="all"?`<h2>สรุปเหรียญรายสี</h2>${medalSummaryHTML()}`:""}<p>คะแนนเท่ากันสามารถจัดรอบแข่งใหม่ได้ 5 รอบ • จังหวะที่มีรอบรองชนะเลิศ คัดผู้เข้ารอบชิง ${QUALIFY} คู่ และเหรียญคิดจากรอบชิงชนะเลิศ • คะแนนทุกรอบอยู่ในรายงาน</p></div>`;
 }
 function safeFilename(){return String(state.event.name||"รายงานคะแนนลีลาศ").trim().replace(/[\\/:*?"<>|]+/g,"").replace(/\s+/g,"_")||"รายงานคะแนนลีลาศ"}
 function downloadBlob(blob,name){const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1200)}
@@ -814,22 +933,24 @@ window.deleteEntryById = function(regId,entryId){
 };
 
 // Registration events
-$("addRegistrationBtn").addEventListener("click",()=>{const bib=nextBib();if(!bib){alert("มีหมายเลขแข่งขันครบ 01–99 แล้ว");return}state.registrations.push({id:uid(),bib,colorId:state.colors[0].id,maleName:"",entries:[{id:uid(),type:"couple",femaleName:"",dances:[]}]});save();renderRegistrations()});
+$("addRegistrationBtn").addEventListener("click",()=>{const bib=nextBib();if(!bib){alert("มีหมายเลขแข่งขันครบ 01–99 แล้ว");return}state.registrations.push({id:uid(),bib,colorId:state.colors[0].id,maleName:"",entries:[{id:uid(),type:"couple",femaleName:"",dances:[]}]});save();renderRegistrations();const newId=state.registrations[state.registrations.length-1].id;const card=document.querySelector(`[data-registration-card="${CSS.escape(newId)}"]`);if(card){card.scrollIntoView({behavior:"smooth",block:"center"});card.querySelector("[data-reg-field=maleName]")?.focus({preventScroll:true})}});
 $("registrationList").addEventListener("input",e=>{
   const regId=e.target.dataset.regId,regField=e.target.dataset.regField,entryId=e.target.dataset.entryId,entryField=e.target.dataset.entryField;
-  if(regId&&regField){const reg=state.registrations.find(r=>r.id===regId);if(!reg)return;if(regField==="bib"){e.target.value=e.target.value.replace(/\D/g,"").slice(0,2);reg.bib=e.target.value}else reg[regField]=e.target.value;save()}
+  if(regId&&regField){const reg=state.registrations.find(r=>r.id===regId);if(!reg)return;if(regField==="bib"){e.target.value=e.target.value.replace(/\D/g,"").slice(0,2);reg.bib=e.target.value;const b=document.querySelector(`[data-bib-badge="${CSS.escape(regId)}"]`);if(b)b.textContent=reg.bib||"–"}else reg[regField]=e.target.value;save()}
   if(entryId&&(entryField==="femaleName"||entryField==="partnerName")){const row=findEntryRecord(entryId);if(row){row.entry[entryField]=e.target.value;save()}}
   clearTimeout(regStatusTimer);regStatusTimer=setTimeout(refreshRegistrationStatus,250);
 });
 let regStatusTimer=null;
-$("registrationList").addEventListener("focusout",e=>{if(e.target.dataset.regField==="bib"){const reg=state.registrations.find(r=>r.id===e.target.dataset.regId);if(reg&&reg.bib){reg.bib=String(Math.min(99,Math.max(1,Number(reg.bib)||1))).padStart(2,"0");e.target.value=reg.bib;save()}}});
+$("registrationList").addEventListener("focusout",e=>{if(e.target.dataset.regField==="bib"){const reg=state.registrations.find(r=>r.id===e.target.dataset.regId);if(reg&&reg.bib){reg.bib=String(Math.min(99,Math.max(1,Number(reg.bib)||1))).padStart(2,"0");e.target.value=reg.bib;const b=document.querySelector(`[data-bib-badge="${CSS.escape(reg.id)}"]`);if(b)b.textContent=reg.bib;save()}}});
 $("registrationList").addEventListener("change",e=>{
   const regId=e.target.dataset.regId,regField=e.target.dataset.regField,entryId=e.target.dataset.entryId,entryField=e.target.dataset.entryField;
-  if(regId&&regField){const reg=state.registrations.find(r=>r.id===regId);if(reg){reg[regField]=e.target.value;save()}return}
+  if(regId&&regField){const reg=state.registrations.find(r=>r.id===regId);if(reg){reg[regField]=e.target.value;save();if(regField==="colorId"){const c=colorById(reg.colorId),card=document.querySelector(`[data-registration-card="${CSS.escape(regId)}"]`);if(card)card.style.setProperty("--team",c.hex);const b=document.querySelector(`[data-bib-badge="${CSS.escape(regId)}"]`);if(b)b.title="สี"+c.name;refreshRegistrationStatus()}}return}
   if(entryId&&entryField){const row=findEntryRecord(entryId);if(row){row.entry[entryField]=e.target.value;if(entryField==="type"){if(e.target.value==="solo_m")row.entry.femaleName="";if(e.target.value!=="couple_ff")row.entry.partnerName="";save();renderRegistrations()}else save()}return}
   const danceEntry=e.target.dataset.entryDance;if(danceEntry){const row=findEntryRecord(danceEntry);if(!row)return;const danceId=e.target.dataset.danceId;if(e.target.checked){if(!row.entry.dances.includes(danceId))row.entry.dances.push(danceId)}else row.entry.dances=row.entry.dances.filter(id=>id!==danceId);openDanceEntryId=danceEntry;save();renderRegistrations()}
 });
 $("registrationList").addEventListener("click",e=>{
+  const done=e.target.closest("[data-close-picker]");
+  if(done){const d=done.closest("details");if(d)d.open=false;openDanceEntryId=null;return}
   const btn=e.target.closest("button[data-add-entry]");
   if(!btn)return;
   const addType=btn.getAttribute("data-add-entry");
@@ -843,6 +964,12 @@ $("registrationList").addEventListener("click",e=>{
 });
 
 
+// ปิดกล่องเลือกจังหวะเมื่อคลิกที่อื่น และให้เปิดได้ทีละกล่อง
+document.addEventListener("click",e=>{
+  const inside=e.target.closest(".dance-picker");
+  document.querySelectorAll(".dance-picker[open]").forEach(d=>{if(d!==inside){d.open=false;if(openDanceEntryId===d.dataset.entryDetails)openDanceEntryId=null}});
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".dance-picker[open]").forEach(d=>{d.open=false;openDanceEntryId=null})});
 // Delete buttons: plain event delegation, independent of inline onclick.
 document.addEventListener("click", function(e){
   const regBtn=e.target.closest("button[data-action='delete-registration']");
@@ -863,11 +990,12 @@ $("scoreDanceSelect").addEventListener("change",e=>{scoreDanceId=e.target.value;
 $("scoreRoundTabs").addEventListener("click",e=>{const id=e.target.dataset.scoreRound;if(id){scoreRoundByDance[scoreDanceId]=id;renderScoring()}});
 $("tieControls").addEventListener("click",e=>{
   const danceId=scoreDanceId,rounds=ensureRound1(danceId),stage=activeStage(danceId);
-  if(e.target.id==="addTieRoundBtn"){
+  const tieBtn=e.target.closest("[data-tie-rank]");
+  if(tieBtn){
     const sr=stageRounds(danceId,stage),last=sr[sr.length-1];
-    if(sr.filter(r=>r.kind==="tie").length>=2)return;
+    if(sr.filter(r=>r.kind==="tie").length>=MAX_TIE)return;
     if(last.kind==="tie"&&!roundComplete(danceId,last)){alert("กรุณากรอกคะแนนรอบล่าสุดให้ครบก่อน");return}
-    const rank=Number($("tieRankSelect")?.value),group=candidateTieGroups(danceId,stage).find(g=>g.rankStart===rank);if(!group)return;
+    const rank=Number(tieBtn.dataset.tieRank),group=candidateTieGroups(danceId,stage).find(g=>g.rankStart===rank);if(!group)return;
     const round=newRound(stage,"tie",{targetRank:rank,entryIds:[...group.ids]});rounds.push(round);ensureRound1(danceId);
     scoreRoundByDance[danceId]=round.id;save();renderScoring();return;
   }
@@ -886,12 +1014,14 @@ $("tieControls").addEventListener("click",e=>{
 $("scoreRows").addEventListener("input",e=>{
   if(!e.target.classList.contains("score-input"))return;const input=e.target;let raw=input.value.replace(",",".");if(raw!==input.value)input.value=raw;
   const validText=/^\d{0,2}(?:\.\d{0,2})?$/.test(raw);const value=raw===""?null:Number(raw);const valid=validText&&(value===null||(Number.isFinite(value)&&value>=0&&value<=20));
-  input.classList.toggle("invalid",!valid);if(!valid)return;setRoundScore(currentScoreRound(),input.dataset.scoreJudge,input.dataset.scoreEntry,value);updateScoringDerived();
+  input.classList.toggle("invalid",!valid);if(!valid)return;setRoundScore(currentScoreRound(),input.dataset.scoreJudge,input.dataset.scoreEntry,value);updateScoringDerived(true);
 });
 $("scoreRows").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.classList.contains("score-input")){e.preventDefault();if(!e.target.classList.contains("invalid"))moveScoreFocus(e.target)}});
 
 // Results and report events
 $("resultDanceSelect").addEventListener("change",e=>{resultDanceId=e.target.value;renderResults()});
+$("detailedResult").addEventListener("change",e=>{const sel=e.target.closest("[data-medal-entry]");if(!sel)return;const d=state.dances.find(x=>x.id===resultDanceId);if(!d)return;d.medals=d.medals||{};
+  if(sel.value==="auto")delete d.medals[sel.dataset.medalEntry];else d.medals[sel.dataset.medalEntry]=Number(sel.value);save();renderResults()});
 $("exportPdfBtn").addEventListener("click",()=>{$("printArea").innerHTML=buildPrintReport();setTimeout(()=>window.print(),60)});
 
 // Backup, restore, reset
@@ -905,7 +1035,7 @@ function exportExcel(){
   XLSX.utils.book_append_sheet(wb,sheetFrom([["อันดับ","สี","ทอง","เงิน","ทองแดง","รวม"],...medalStats().map((s,i)=>[i+1,s.color.name,s.gold,s.silver,s.bronze,s.gold+s.silver+s.bronze])],[8,16,8,8,10,8]),"สรุปเหรียญ");
   // 2) ผู้ได้รับเหรียญ
   const win=[["ลำดับจังหวะ","จังหวะ","เหรียญ","อันดับ","หมายเลข","ผู้แข่งขัน","ประเภท","สี","รอบที่ตัดสิน","คะแนนรอบตัดสิน"]];
-  state.dances.forEach((d,di)=>{const st=danceStatus(d);if(!st.final){win.push([di+1,d.name,"รอผล","","",st.reason,"","","",""]);return}winnersForDance(d.id).forEach(w=>win.push([di+1,d.name,medalLabel(w.rank).replace(/^\S+\s/,""),w.rank,w.record.reg.bib,entryLabel(w.record.reg,w.record.entry),entryTypeLabel(w.record.entry.type),colorName(w.record.reg.colorId),roundLabel(d.id,w.latestRound),totalForEntryInRound(d.id,w.latestRound,w.record.id)]))});
+  state.dances.forEach((d,di)=>{const st=danceStatus(d);if(!st.final){win.push([di+1,d.name,"รอผล","","",st.reason,"","","",""]);return}winnersForDance(d.id).forEach(w=>win.push([di+1,d.name,medalLabel(w.rank).replace(/^\S+\s/,"")+(w.manual?" (staff กำหนด)":""),w.placing??"",w.record.reg.bib,entryLabel(w.record.reg,w.record.entry),entryTypeLabel(w.record.entry.type),colorName(w.record.reg.colorId),roundLabel(d.id,w.latestRound),totalForEntryInRound(d.id,w.latestRound,w.record.id)]))});
   XLSX.utils.book_append_sheet(wb,sheetFrom(win,[11,22,10,8,9,40,13,12,12,15]),"ผู้ได้รับเหรียญ");
   // 3) คะแนนละเอียดทุกกรรมการทุกรอบ
   const det=[["ลำดับจังหวะ","จังหวะ","รอบ","ตัดสินอันดับ","หมายเลข","ผู้แข่งขัน","ประเภท","สี",...state.judges.map(j=>j.name),"รวมรอบนี้","อันดับรอบนี้","อันดับสุดท้าย","สถานะ"]];
@@ -1188,11 +1318,12 @@ let mcPage=0;
 const MEDAL_ICON=["","🥇","🥈","🥉"],MEDAL_NAME=["","เหรียญทอง","เหรียญเงิน","เหรียญทองแดง"];
 function mcPages(p){return [...(p.dances||[]).map((d,i)=>({type:"dance",d,i})),{type:"medals"}]}
 function mcDanceHTML(d,i,n){
-  const head=`<div class="mc-count">จังหวะที่ ${i+1} จาก ${n}</div><h1 class="mc-title">${escapeHTML(d.name)}</h1>`;
-  if(!d.final&&d.finalists?.length)return head+`<div class="mc-count" style="color:#1e40af">🎟 ผู้เข้ารอบชิงชนะเลิศ ${d.finalists.length} คู่ (เรียงตามหมายเลข)</div><div class="mc-list">${d.finalists.map(f=>{const hex=hexOk(f.hex);return `<div class="mc-item" style="--c:${hex}"><div class="mc-medal-big">✅</div><div class="mc-num">${escapeHTML(f.bib)}</div><div class="mc-who">${escapeHTML(f.name)}<small><span class="mc-tag">สี${escapeHTML(f.color)}</span>เข้ารอบชิงชนะเลิศ</small></div></div>`}).join("")}</div>`;
-  if(!d.final)return head+'<div class="mc-wait">⏳ รอผล<small>ผลจะขึ้นเองเมื่อ Staff กรอกคะแนนครบ</small></div>';
+  const len=String(d.name||"").length,size=len>48?" xlong":len>26?" long":"";
+  const head=`<div class="mc-head"><div class="mc-count">จังหวะที่ ${i+1} จาก ${n}</div><h1 class="mc-title${size}">${escapeHTML(d.name)}</h1></div>`;
+  if(!d.final&&d.finalists?.length)return head+`<div class="mc-body"><div class="mc-count" style="color:#1e40af">🎟 ผู้เข้ารอบชิงชนะเลิศ ${d.finalists.length} คู่ (เรียงตามหมายเลข)</div><div class="mc-list${d.finalists.length>3?" many":""}">${d.finalists.map(f=>{const hex=hexOk(f.hex);return `<div class="mc-item" style="--c:${hex}"><div class="mc-medal-big">✅</div><div class="mc-num">${escapeHTML(f.bib)}</div><div class="mc-who">${escapeHTML(f.name)}<small><span class="mc-tag">สี${escapeHTML(f.color)}</span>เข้ารอบชิงชนะเลิศ</small></div></div>`}).join("")}</div></div>`;
+  if(!d.final)return head+'<div class="mc-body"><div class="mc-wait">⏳ รอผล<small>ผลจะขึ้นเองเมื่อ Staff กรอกคะแนนครบ</small></div></div>';
   const rows=(d.winners||[]).map(w=>{const r=Number(w.rank),hex=hexOk(w.hex);return `<div class="mc-item" style="--c:${hex}"><div class="mc-medal-big">${MEDAL_ICON[r]||""}</div><div class="mc-num">${escapeHTML(w.bib)}</div><div class="mc-who">${escapeHTML(w.name)}<small><span class="mc-tag">สี${escapeHTML(w.color)}</span>${MEDAL_NAME[r]||""}</small></div></div>`}).join("");
-  return head+`<div class="mc-list">${rows}</div>`;
+  return head+`<div class="mc-body"><div class="mc-list${(d.winners||[]).length>3?" many":""}">${rows}</div></div>`;
 }
 function mcMedalsHTML(p){
   const n=(p.dances||[]).filter(d=>d.final).length;
@@ -1212,7 +1343,7 @@ function renderMC(){
   const body=cur.type==="dance"?mcDanceHTML(cur.d,cur.i,p.dances.length):mcMedalsHTML(p);
   const dots=pages.map((x,i)=>`<span class="mc-dot${x.type==="dance"&&x.d.final?" done":""}${i===mcPage?" on":""}"></span>`).join("");
   const last=pages.length-1;
-  v.innerHTML=bar+`<div class="mc-main">${body}</div><div class="mc-nav"><button class="mc-btn" data-mc-nav="-1" ${mcPage===0?"disabled":""}>◀ ก่อนหน้า</button><div class="mc-dots">${dots}</div><button class="mc-btn next" data-mc-nav="1" ${mcPage===last?"disabled":""}>${mcPage===last-1?"สรุปเหรียญ ▶":"ถัดไป ▶"}</button></div>`;
+  v.innerHTML=bar+`<div class="mc-main ${cur.type==="dance"?"is-dance":"is-medals"}${body.includes("mc-list many")?" many":""}">${body}</div><div class="mc-nav"><button class="mc-btn" data-mc-nav="-1" ${mcPage===0?"disabled":""}>◀ ก่อนหน้า</button><div class="mc-dots">${dots}</div><button class="mc-btn next" data-mc-nav="1" ${mcPage===last?"disabled":""}>${mcPage===last-1?"สรุปเหรียญ ▶":"ถัดไป ▶"}</button></div>`;
   mcFootUpdate();
 }
 function mcGo(step){if(!mcPayload)return;const n=mcPages(mcPayload).length;const next=Math.max(0,Math.min(n-1,mcPage+step));if(next!==mcPage){mcPage=next;renderMC();window.scrollTo({top:0})}}
