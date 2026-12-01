@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>โปรแกรมคะแนนลีลาศกีฬาสีศิริราช V36</title>
+  <title>โปรแกรมคะแนนลีลาศกีฬาสีศิริราช V37</title>
   <style>
     :root{
       --bg:#f3f5fa;--card:#fff;--ink:#1c2940;--muted:#66738b;--line:#dce3ef;
@@ -45,7 +45,7 @@
     .score-input{width:82px;text-align:center;font-weight:700;font-size:16px}.gold{color:#a97800;font-weight:700}.silver{color:#657181;font-weight:700}.bronze{color:#9b5d32;font-weight:700}
     .rank-1 td{background:#fff9e6}.rank-2 td{background:#f7f8fb}.rank-3 td{background:#fff5ed}
     .winner-grid{display:grid;grid-template-columns:1fr;gap:12px}.winner-card{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff}.winner-card h3{margin-bottom:8px}
-    .empty{padding:22px;text-align:center;color:var(--muted)}#printArea{display:none}.report{font-family:Tahoma,"Noto Sans Thai",Arial,sans-serif;color:#000;background:#fff;font-size:11px}.report h1{text-align:center;margin:0 0 5px}.report .meta{text-align:center;margin-bottom:14px}.report h2{font-size:17px;margin:19px 0 7px;border-bottom:2px solid #000;padding-bottom:4px}.report h3{font-size:14px;margin:12px 0 5px}.report table{font-size:10px}.report th,.report td{border:1px solid #777;padding:5px;white-space:normal}.report section{break-inside:avoid;margin-bottom:18px}
+    .empty{padding:22px;text-align:center;color:var(--muted)}#printArea{display:none}.report{font-family:Tahoma,"Noto Sans Thai",Arial,sans-serif;color:#000;background:#fff;font-size:11px}.report h1{text-align:center;margin:0 0 5px}.report .meta{text-align:center;margin-bottom:14px}.report h2{font-size:17px;margin:19px 0 7px;border-bottom:2px solid #000;padding-bottom:4px}.report h3{font-size:14px;margin:12px 0 5px}.report table{font-size:10px}.report table{border-collapse:collapse;border:1.5px solid #333}.report th,.report td,.report tr:last-child td{border:1px solid #555;padding:5px;white-space:normal}.report th{background:#eef1f6;-webkit-print-color-adjust:exact;print-color-adjust:exact}.report .scroll{overflow:visible}.report thead{display:table-header-group}.report tr{break-inside:avoid}.report h2.newpage{break-before:page}.report .sub{text-align:center;font-size:15px;font-weight:700;margin:-2px 0 6px}.report section{break-inside:avoid;margin-bottom:18px}
     @media(max-width:1050px){.registration-head,.entry-row{grid-template-columns:1fr 1fr}.entry-row .wide{grid-column:1/-1}.summary-cards{grid-template-columns:repeat(2,minmax(120px,1fr))}}
     @media(max-width:650px){main{padding:10px}.grid,.grid-3,.registration-head,.entry-row{grid-template-columns:1fr}.summary-cards{grid-template-columns:1fr}.card{padding:13px}}
     main.layout{max-width:1700px;display:block}
@@ -236,7 +236,7 @@
       .mc-nav{grid-template-columns:1fr 1fr;padding:8px 14px 14px}.mc-dots{grid-column:1/-1;grid-row:1}.mc-btn{min-height:50px;font-size:17px}
       .mc-table{font-size:17px}
     }
-    @media print{@page{size:A4 landscape;margin:9mm}main{display:none!important}#printArea{display:block!important}.report{font-size:9px}}
+    @media print{@page{size:A4 landscape;margin:9mm}html,body{background:#fff!important}main{display:none!important}#printArea{display:block!important}.report{font-size:9px}}
 
     /* ===== V34: ธีมจอพิธีกร อ่านง่าย ===== */
     body.mc-mode{background:radial-gradient(1200px 600px at 85% -10%,#dbe8ff 0,transparent 60%),linear-gradient(180deg,#eef4ff,#f6f8fc)}
@@ -383,7 +383,7 @@
 </section>
 <main class="layout">
 <header class="topbar">
-  <div class="top-brand">💃 ลีลาศศิริราช<small>V36</small></div>
+  <div class="top-brand">💃 ลีลาศศิริราช<small>V37</small></div>
   <nav class="tabs">
     <button class="tab active" data-tab="setup"><span class="tab-no">1</span>ตั้งค่าการแข่งขัน</button>
     <button class="tab" data-tab="registration"><span class="tab-no">2</span>ลงชื่อและเลือกจังหวะ</button>
@@ -495,7 +495,7 @@
     <div class="card">
       <div class="card-head"><div><h2>ส่งออกรายงาน</h2><div class="hint">PDF ใช้หน้าต่างพิมพ์ของเบราว์เซอร์แล้วเลือก “บันทึกเป็น PDF”</div></div></div>
       <div class="grid">
-        <div class="field"><label>ขอบเขตรายงาน</label><select id="reportScope"><option value="all">ทุกจังหวะ + สรุปเหรียญ</option><option value="current">เฉพาะจังหวะที่เลือก</option></select></div>
+        <div class="field"><label>รายงาน</label><select id="reportType"><option value="detail">1. ผลการแข่งขันแบบละเอียด</option><option value="winners">2. ผู้ได้รับเหรียญแต่ละจังหวะ</option><option value="medals">3. สรุปเหรียญรายสี</option><option value="all">4. แบบรวมทั้งหมด</option></select></div><div class="field"><label>จังหวะ</label><select id="reportScope"><option value="all">ทุกจังหวะ</option><option value="current">เฉพาะจังหวะที่เลือกด้านบน</option></select></div>
         <div class="field"><label>&nbsp;</label><button class="btn warning" id="exportPdfBtn">พิมพ์ / บันทึก PDF</button></div>
       </div>
     </div>
@@ -976,8 +976,13 @@ function reportDetailTable(dance){
   const rounds=ensureRound1(dance.id);const rows=finalRowsForDance(dance.id);return `<section><h3>ผลละเอียด: ${escapeHTML(dance.name)}</h3><table><thead><tr><th>อันดับ</th><th>เหรียญ</th><th>หมายเลข</th><th>ผู้แข่งขัน</th><th>ประเภท</th><th>สี</th>${rounds.map(r=>`<th>${escapeHTML(roundLabel(dance.id,r))}</th>`).join("")}</tr></thead><tbody>${rows.map(row=>`<tr><td>${row.rank??"–"}</td><td>${(qualifyCell(dance.id,row.record.id)||"").replace(/<[^>]+>/g,"")||medalLabel(medalOf(dance.id,row.record.id,row.rank))}</td><td>${escapeHTML(row.record.reg.bib)}</td><td>${escapeHTML(entryLabel(row.record.reg,row.record.entry))}</td><td>${escapeHTML(entryTypeLabel(row.record.entry.type))}</td><td>${escapeHTML(colorById(row.record.reg.colorId).name)}</td>${rounds.map(r=>`<td>${formatScore(totalForEntryInRound(dance.id,r,row.record.id))}</td>`).join("")}</tr>`).join("")}</tbody></table></section>`;
 }
 function buildPrintReport(){
-  const scope=$("reportScope").value;const dances=scope==="all"?state.dances:state.dances.filter(d=>d.id===resultDanceId);
-  return `<div class="report"><h1>${escapeHTML(state.event.name)}</h1><div class="meta">วันที่ ${escapeHTML(state.event.date||"–")} | สถานที่ ${escapeHTML(state.event.location||"–")} | กรรมการ ${state.judges.length} ท่าน | คะแนนเต็มท่านละ 20</div><h2>ผลการแข่งขันแบบละเอียด</h2>${dances.map(reportDetailTable).join("")}<h2>ผู้ได้รับเหรียญแต่ละจังหวะ</h2>${dances.map(reportWinnerTable).join("")}${scope==="all"?`<h2>สรุปเหรียญรายสี</h2>${medalSummaryHTML()}`:""}<p>คะแนนเท่ากันสามารถจัดรอบแข่งใหม่ได้ 5 รอบ • จังหวะที่มีรอบรองชนะเลิศ คัดผู้เข้ารอบชิง ${QUALIFY} คู่ และเหรียญคิดจากรอบชิงชนะเลิศ • คะแนนทุกรอบอยู่ในรายงาน</p></div>`;
+  const type=$("reportType").value,scope=$("reportScope").value;const dances=scope==="all"?state.dances:state.dances.filter(d=>d.id===resultDanceId);
+  const parts={detail:["ผลการแข่งขันแบบละเอียด",()=>dances.map(reportDetailTable).join("")],winners:["ผู้ได้รับเหรียญแต่ละจังหวะ",()=>dances.map(reportWinnerTable).join("")],medals:["สรุปเหรียญรายสี",()=>medalSummaryHTML()]};
+  const keys=type==="all"?["detail","winners","medals"]:[type];
+  const title=type==="all"?"รายงานผลการแข่งขันฉบับรวม":parts[type][0];
+  const body=keys.map((k,i)=>`<h2 class="${i?"newpage":""}">${keys.length>1?`${i+1}. `:""}${parts[k][0]}</h2>${parts[k][1]()}`).join("");
+  const note=keys.includes("detail")?`<p>คะแนนเท่ากันสามารถจัดรอบแข่งใหม่ได้ 5 รอบ • จังหวะที่มีรอบรองชนะเลิศ คัดผู้เข้ารอบชิง ${QUALIFY} คู่ และเหรียญคิดจากรอบชิงชนะเลิศ • คะแนนทุกรอบอยู่ในรายงาน</p>`:"";
+  return `<div class="report"><h1>${escapeHTML(state.event.name)}</h1><div class="sub">${title}${scope==="current"&&type!=="medals"&&dances[0]?` – ${escapeHTML(dances[0].name)}`:""}</div><div class="meta">วันที่ ${escapeHTML(state.event.date||"–")} | สถานที่ ${escapeHTML(state.event.location||"–")} | กรรมการ ${state.judges.length} ท่าน | คะแนนเต็มท่านละ 20</div>${body}${note}</div>`;
 }
 function safeFilename(){return String(state.event.name||"รายงานคะแนนลีลาศ").trim().replace(/[\\/:*?"<>|]+/g,"").replace(/\s+/g,"_")||"รายงานคะแนนลีลาศ"}
 function downloadBlob(blob,name){const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1200)}
@@ -1130,7 +1135,8 @@ $("scoreRows").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.class
 $("resultDanceSelect").addEventListener("change",e=>{resultDanceId=e.target.value;renderResults()});
 $("detailedResult").addEventListener("change",e=>{const sel=e.target.closest("[data-medal-entry]");if(!sel)return;const d=state.dances.find(x=>x.id===resultDanceId);if(!d)return;d.medals=d.medals||{};
   if(sel.value==="auto")delete d.medals[sel.dataset.medalEntry];else d.medals[sel.dataset.medalEntry]=Number(sel.value);save();renderResults()});
-$("exportPdfBtn").addEventListener("click",()=>{$("printArea").innerHTML=buildPrintReport();setTimeout(()=>window.print(),60)});
+$("exportPdfBtn").addEventListener("click",()=>{$("printArea").innerHTML=buildPrintReport();const t=document.title;document.title=`${safeFilename()}_${$("reportType").selectedOptions[0].textContent.replace(/^\d+\.\s*/,"").replace(/\s+/g,"_")}`;setTimeout(()=>{window.print();document.title=t},60)});
+$("reportType").addEventListener("change",e=>{$("reportScope").disabled=e.target.value==="medals"});
 
 // Backup, restore, reset
 // ----- สำรองข้อมูลเป็น Excel -----
